@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamer Hub Admin</title>
+  <meta name="description" content="Panel admina do zarzadzania strona streamera.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell admin-shell">
+    <header class="hero admin-hero">
+      <div class="hero__backdrop"></div>
+      <nav class="topbar">
+        <a class="brand" href="/admin">
+          <span class="brand__badge"></span>
+          <span>Streamer Hub Admin</span>
+        </a>
+        <div class="topbar__actions">
+          <a href="/">Publiczna strona</a>
+          <button class="ghost-button" id="adminLogoutButton" type="button">Wyloguj</button>
+        </div>
+      </nav>
+
+      <div class="hero__content admin-hero__content">
+        <section class="card section admin-login-card" id="adminLoginCard">
+          <div class="section__heading">
+            <p class="eyebrow">Admin</p>
+            <h2>Zaloguj się do panelu</h2>
+          </div>
+          <form class="auth-form" id="adminLoginForm">
+            <label>
+              Login admina
+              <input name="username" type="text" required>
+            </label>
+            <label>
+              Hasło admina
+              <input name="password" type="password" required>
+            </label>
+            <button class="primary-button" type="submit">Zaloguj</button>
+          </form>
+          <p class="form-message" id="adminAuthMessage"></p>
+        </section>
+
+        <section class="card section admin-panel hidden" id="adminPanel">
+          <div class="section__heading">
+            <p class="eyebrow">Konfiguracja</p>
+            <h2>Tylko dla właściciela strony</h2>
+          </div>
+
+          <form class="admin-form" id="adminConfigForm">
+            <div class="config-grid">
+              <label>
+                Nick
+                <input name="streamerName" type="text">
+              </label>
+              <label>
+                Krótki opis
+                <input name="tagline" type="text">
+              </label>
+              <label>
+                URL zdjęcia profilowego
+                <input name="avatarUrl" type="url">
+              </label>
+              <label>
+                URL bannera
+                <input name="bannerUrl" type="url">
+              </label>
+              <label class="config-grid__full">
+                O mnie
+                <textarea name="about" rows="4"></textarea>
+              </label>
+              <label class="config-grid__full">
+                Opis donejtów
+                <textarea name="donationDescription" rows="3"></textarea>
+              </label>
+              <label>
+                Link do donejtów
+                <input name="donationUrl" type="url">
+              </label>
+              <label>
+                Email kontaktowy
+                <input name="contactEmail" type="email">
+              </label>
+              <label class="config-grid__full">
+                Opis kontaktu
+                <textarea name="contactDescription" rows="3"></textarea>
+              </label>
+              <label>
+                Punkty za dzienne wejście
+                <input name="dailyReward" type="number" min="1">
+              </label>
+              <label>
+                Twitch Client ID
+                <input name="twitchClientId" type="text">
+              </label>
+              <label class="config-grid__full">
+                Twitch Redirect URI
+                <input name="twitchRedirectUri" type="url">
+              </label>
+              <label>
+                Tytul next stream
+                <input name="nextStreamTitle" type="text" placeholder="Np. Special stream / turniej / subathon">
+              </label>
+              <label>
+                Data next stream
+                <input name="nextStreamDateTime" type="datetime-local">
+              </label>
+              <label>
+                Odwolany
+                <select name="nextStreamCancelled">
+                  <option value="false">Nie</option>
+                  <option value="true">Tak</option>
+                </select>
+              </label>
+              <label>
+                Przelozony
+                <select name="nextStreamPostponed">
+                  <option value="false">Nie</option>
+                  <option value="true">Tak</option>
+                </select>
+              </label>
+              <label class="config-grid__full">
+                Przelozony na kiedy
+                <input name="nextStreamPostponedTo" type="datetime-local">
+              </label>
+            </div>
+
+            <div class="config-sections">
+              <div class="config-block">
+                <div class="config-block__header">
+                  <h3>Sociale</h3>
+                  <p>Wklej swoje linki.</p>
+                </div>
+                <div class="config-grid" id="socialConfigFields"></div>
+              </div>
+
+              <div class="config-block">
+                <div class="config-block__header">
+                  <h3>Harmonogram</h3>
+                  <p>Każdy wiersz: dzień | godzina | opis</p>
+                </div>
+                <textarea name="schedule" rows="6"></textarea>
+              </div>
+
+              <div class="config-block">
+                <div class="config-block__header">
+                  <h3>Odwolane streamy</h3>
+                  <p>Kazdy wiersz: dzien | godzina. Na stronie beda przekreslone.</p>
+                </div>
+                <textarea name="cancelledStreams" rows="4"></textarea>
+              </div>
+
+              <div class="config-block">
+                <div class="config-block__header">
+                  <h3>Sprzęt</h3>
+                  <p>Każdy wiersz: nazwa | model/opis</p>
+                </div>
+                <textarea name="gear" rows="6"></textarea>
+              </div>
+
+              <div class="config-block">
+                <div class="config-block__header">
+                  <h3>Sklep punktów</h3>
+                  <p>Każdy wiersz: nazwa | koszt | opis</p>
+                </div>
+                <textarea name="shop" rows="6"></textarea>
+              </div>
+            </div>
+
+            <div class="config-dialog__footer">
+              <button class="ghost-button" id="adminReloadButton" type="button">Wczytaj ponownie</button>
+              <button class="primary-button" type="submit">Zapisz zmiany</button>
+            </div>
+          </form>
+
+          <p class="form-message" id="adminSaveMessage"></p>
+        </section>
+      </div>
+    </header>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

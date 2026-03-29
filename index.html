@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamer Hub</title>
+  <meta name="description" content="Minimalna strona streamera z linkami, harmonogramem, systemem punktów i prostym sklepem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero" id="top">
+      <div class="hero__backdrop"></div>
+      <nav class="topbar">
+        <a class="brand" href="#top">
+          <span class="brand__badge"></span>
+          <span id="brandName">Streamer Hub</span>
+        </a>
+        <div class="topbar__actions">
+          <a href="#socials">Sociale</a>
+          <a href="#shop">Sklep</a>
+          <a href="#viewerZone">Strefa widza</a>
+        </div>
+      </nav>
+
+      <div class="hero__banner" id="heroBanner"></div>
+
+      <div class="hero__content">
+        <div class="hero__identity">
+          <img class="hero__avatar" id="heroAvatar" alt="Zdjęcie streamera">
+          <div>
+            <h1 id="heroTitle">Twój nick</h1>
+            <p class="hero__tagline" id="heroTagline"></p>
+            <div class="hero__cta">
+              <a class="primary-button" id="primaryCta" href="#socials">Obserwuj mnie</a>
+              <a class="secondary-button" href="#viewerZone">Panel widza</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__stats card">
+          <div class="hero__mini-grid">
+            <div>
+              <span class="stat-number" id="viewerCountStat">0</span>
+              <span class="stat-label">kont widzów</span>
+            </div>
+            <div>
+              <span class="stat-number" id="shopItemsStat">0</span>
+              <span class="stat-label">produktów w sklepie</span>
+            </div>
+            <div>
+              <span class="stat-number" id="dailyRewardStat">0</span>
+              <span class="stat-label">punktów dziennie</span>
+            </div>
+          </div>
+          <div class="countdown-panel">
+            <p class="card__label">Najblizszy stream</p>
+            <p class="countdown-panel__meta" id="nextStreamLabel">Brak ustawionego terminu</p>
+            <p class="countdown-panel__status" id="nextStreamStatus"></p>
+            <div class="countdown-grid">
+              <div>
+                <span class="stat-number" id="countdownDays">0</span>
+                <span class="stat-label">dni</span>
+              </div>
+              <div>
+                <span class="stat-number" id="countdownHours">00</span>
+                <span class="stat-label">godz</span>
+              </div>
+              <div>
+                <span class="stat-number" id="countdownMinutes">00</span>
+                <span class="stat-label">min</span>
+              </div>
+              <div>
+                <span class="stat-number" id="countdownSeconds">00</span>
+                <span class="stat-label">sek</span>
+              </div>
+            </div>
+          </div>
+          <p class="hero__note">Wersja startowa działa lokalnie i może zostać później podpięta pod prawdziwy backend.</p>
+        </aside>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="card section" id="socials">
+        <div class="section__heading">
+          <p class="eyebrow">Linki</p>
+        </div>
+        <div class="social-grid" id="socialGrid"></div>
+      </section>
+
+      <section class="card section" id="about">
+        <div class="section__heading">
+          <p class="eyebrow">O mnie</p>
+          <h2>Pierwsze miejsce, w które trafiają nowi widzowie</h2>
+        </div>
+        <p class="section__text" id="aboutText"></p>
+      </section>
+
+      <div class="stack-columns">
+        <div class="stack-column">
+          <section class="card section" id="schedule">
+            <div class="section__heading">
+              <p class="eyebrow">Harmonogram</p>
+              <h2>Kiedy będą streamy</h2>
+            </div>
+            <div class="schedule-list" id="scheduleList"></div>
+          </section>
+
+          <section class="card section" id="gear">
+            <div class="section__heading">
+              <p class="eyebrow">Sprzęt</p>
+              <h2>Na czym streamuje</h2>
+            </div>
+            <div class="gear-list" id="gearList"></div>
+          </section>
+        </div>
+
+        <div class="stack-column">
+          <section class="card section" id="donations">
+            <div class="section__heading">
+              <p class="eyebrow">Donejty</p>
+              <h2>Wspieraj kanał</h2>
+            </div>
+            <p class="section__text" id="donationText"></p>
+            <a class="primary-button" id="donationLink" href="#" target="_blank" rel="noreferrer">Przejdź do wsparcia</a>
+          </section>
+
+          <section class="card section" id="contact">
+            <div class="section__heading">
+              <p class="eyebrow">Kontakt</p>
+              <h2>Współprace i szybki kontakt</h2>
+            </div>
+            <div class="contact-box">
+              <p id="contactText"></p>
+              <a class="secondary-button" id="contactMail" href="#"></a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card section viewer-zone" id="viewerZone">
+        <div class="section__heading">
+          <p class="eyebrow">Strefa widza</p>
+          <h2>Logowanie i zdobywanie punktów</h2>
+        </div>
+        <div class="viewer-zone__grid">
+          <div class="auth-panel">
+            <p class="section__text">Widz loguje się wyłącznie przez konto Twitch. Po pierwszym logowaniu system tworzy lokalny profil punktów przypisany do konta Twitch.</p>
+            <div class="auth-actions">
+              <button class="primary-button" id="twitchLoginButton" type="button">Zaloguj przez Twitcha</button>
+              <button class="ghost-button" id="twitchLogoutButton" type="button">Wyloguj Twitch</button>
+            </div>
+            <div class="auth-info">
+              <span class="pill">OAuth: Twitch</span>
+              <span class="pill">Tryb: lokalne punkty + konto Twitch</span>
+            </div>
+            <p class="form-message" id="authMessage"></p>
+          </div>
+
+          <div class="account-panel card card--inner" id="accountPanel">
+            <p class="card__label">Konto widza</p>
+            <div class="account-panel__stats">
+              <div>
+                <span class="stat-number" id="accountName">Gość</span>
+                <span class="stat-label">aktualny użytkownik</span>
+              </div>
+              <div>
+                <span class="stat-number" id="accountPoints">0</span>
+                <span class="stat-label">punktów</span>
+              </div>
+              <div>
+                <span class="stat-number" id="accountStreak">0</span>
+                <span class="stat-label">dni z rzędu</span>
+              </div>
+            </div>
+            <div class="account-panel__actions">
+              <button class="primary-button" id="claimRewardButton" type="button">Odbierz dzienne punkty</button>
+              <button class="ghost-button" id="logoutButton" type="button">Wyloguj</button>
+            </div>
+            <p class="form-message" id="rewardMessage"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section" id="shop">
+        <div class="section__heading">
+          <p class="eyebrow">Sklep punktów</p>
+          <h2>Wymieniaj punkty na nagrody</h2>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
